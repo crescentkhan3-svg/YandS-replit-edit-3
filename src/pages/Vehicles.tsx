@@ -212,16 +212,20 @@ const Vehicles = () => {
 
       {/* Vehicles Grid */}
       {vehicles.length === 0 ? (
-        <div className="card-elevated p-12 text-center">
-          <div className="w-20 h-20 rounded-full bg-muted mx-auto mb-4 flex items-center justify-center">
-            <Car className="w-10 h-10 text-muted-foreground" />
+        <div className="card-elevated overflow-hidden text-center">
+          <div className="bg-primary p-4 text-white">
+            <h3 className="text-xl font-semibold">No Vehicles Added</h3>
           </div>
-          <h3 className="text-xl font-semibold mb-2">No Vehicles Added</h3>
-          <p className="text-muted-foreground mb-6">Start by adding your first vehicle to the fleet</p>
-          <Button onClick={() => handleOpenDialog()} className="btn-primary-gradient">
-            <Plus className="w-4 h-4 mr-2" />
-            Add Your First Vehicle
-          </Button>
+          <div className="p-12">
+            <div className="w-20 h-20 rounded-full bg-muted mx-auto mb-4 flex items-center justify-center">
+              <Car className="w-10 h-10 text-muted-foreground" />
+            </div>
+            <p className="text-muted-foreground mb-6">Start by adding your first vehicle to the fleet</p>
+            <Button onClick={() => handleOpenDialog()} className="btn-primary-gradient">
+              <Plus className="w-4 h-4 mr-2" />
+              Add Your First Vehicle
+            </Button>
+          </div>
         </div>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -97,15 +97,23 @@ const Clients = () => {
       </div>
 
       {/* Search */}
-      <div className="card-elevated p-4 md:p-6 mb-6">
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-          <Input
-            placeholder="Search by name, CNIC, or phone..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10 input-styled"
-          />
+      <div className="card-elevated overflow-hidden mb-6">
+        <div className="bg-primary p-4 text-white">
+          <h2 className="font-display text-lg font-semibold flex items-center gap-2">
+            <Search className="w-5 h-5" />
+            Find Client
+          </h2>
+        </div>
+        <div className="p-4 md:p-6">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+            <Input
+              placeholder="Search by name, CNIC, or phone..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10 input-styled"
+            />
+          </div>
         </div>
       </div>
 

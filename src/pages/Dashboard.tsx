@@ -154,97 +154,101 @@ const Dashboard = () => {
       {/* Content Grid */}
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Recent Rentals */}
-        <div className="card-elevated p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="font-display text-lg font-semibold text-foreground">Recent Rentals</h2>
-            <Link to="/rentals" className="text-sm text-primary hover:underline flex items-center gap-1">
+        <div className="card-elevated overflow-hidden">
+          <div className="flex items-center justify-between p-4 bg-primary text-white">
+            <h2 className="font-display text-lg font-semibold">Recent Rentals</h2>
+            <Link to="/rentals" className="text-sm text-white/90 hover:underline flex items-center gap-1">
               View All <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
           
-          {recentRentals.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">
-              <Car className="w-12 h-12 mx-auto mb-3 opacity-50" />
-              <p>No rentals yet. Create your first booking!</p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {recentRentals.map((rental) => (
-                <Link
-                  key={rental.id}
-                  to={`/invoice/${rental.id}`}
-                  className="flex items-center gap-4 p-3 rounded-lg hover:bg-muted/50 transition-colors"
-                >
-                  <img
-                    src={rental.vehicle.image}
-                    alt={rental.vehicle.name}
-                    className="w-14 h-10 object-cover rounded-lg"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <p className="font-medium text-foreground truncate">{rental.client.fullName}</p>
-                    <p className="text-sm text-muted-foreground truncate">{rental.vehicle.name}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="font-medium text-foreground">{formatCurrency(rental.totalAmount)}</p>
-                    <span className={`text-xs ${
-                      rental.paymentStatus === 'paid' ? 'badge-success' :
-                      rental.paymentStatus === 'partial' ? 'badge-warning' : 'badge-pending'
-                    }`}>
-                      {rental.paymentStatus}
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Upcoming Returns */}
-        <div className="card-elevated p-6">
-          <div className="flex items-center gap-2 mb-4">
-            <AlertCircle className="w-5 h-5 text-warning" />
-            <h2 className="font-display text-lg font-semibold text-foreground">Upcoming Returns</h2>
-          </div>
-          
-          {upcomingReturns.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">
-              <Clock className="w-12 h-12 mx-auto mb-3 opacity-50" />
-              <p>No upcoming returns in the next 7 days</p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {upcomingReturns.map((rental) => {
-                const returnDate = new Date(rental.returnDate);
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                const daysLeft = Math.ceil((returnDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-                
-                return (
+          <div className="p-6">
+            {recentRentals.length === 0 ? (
+              <div className="text-center py-8 text-muted-foreground">
+                <Car className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                <p>No rentals yet. Create your first booking!</p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {recentRentals.map((rental) => (
                   <Link
                     key={rental.id}
                     to={`/invoice/${rental.id}`}
                     className="flex items-center gap-4 p-3 rounded-lg hover:bg-muted/50 transition-colors"
                   >
-                    <div className={`w-12 h-12 rounded-lg flex flex-col items-center justify-center text-sm font-medium ${
-                      daysLeft <= 1 ? 'bg-destructive/10 text-destructive' :
-                      daysLeft <= 3 ? 'bg-warning/10 text-warning' : 'bg-muted text-muted-foreground'
-                    }`}>
-                      <span className="text-lg font-bold">{daysLeft}</span>
-                      <span className="text-xs">days</span>
-                    </div>
+                    <img
+                      src={rental.vehicle.image}
+                      alt={rental.vehicle.name}
+                      className="w-14 h-10 object-cover rounded-lg"
+                    />
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-foreground truncate">{rental.client.fullName}</p>
                       <p className="text-sm text-muted-foreground truncate">{rental.vehicle.name}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm text-muted-foreground">{formatDate(rental.returnDate)}</p>
-                      <p className="text-sm text-muted-foreground">{rental.returnTime}</p>
+                      <p className="font-medium text-foreground">{formatCurrency(rental.totalAmount)}</p>
+                      <span className={`text-xs ${
+                        rental.paymentStatus === 'paid' ? 'badge-success' :
+                        rental.paymentStatus === 'partial' ? 'badge-warning' : 'badge-pending'
+                      }`}>
+                        {rental.paymentStatus}
+                      </span>
                     </div>
                   </Link>
-                );
-              })}
-            </div>
-          )}
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Upcoming Returns */}
+        <div className="card-elevated overflow-hidden">
+          <div className="flex items-center gap-2 p-4 bg-primary text-white">
+            <AlertCircle className="w-5 h-5" />
+            <h2 className="font-display text-lg font-semibold">Upcoming Returns</h2>
+          </div>
+          
+          <div className="p-6">
+            {upcomingReturns.length === 0 ? (
+              <div className="text-center py-8 text-muted-foreground">
+                <Clock className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                <p>No upcoming returns in the next 7 days</p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {upcomingReturns.map((rental) => {
+                  const returnDate = new Date(rental.returnDate);
+                  const today = new Date();
+                  today.setHours(0, 0, 0, 0);
+                  const daysLeft = Math.ceil((returnDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+                  
+                  return (
+                    <Link
+                      key={rental.id}
+                      to={`/invoice/${rental.id}`}
+                      className="flex items-center gap-4 p-3 rounded-lg hover:bg-muted/50 transition-colors"
+                    >
+                      <div className={`w-12 h-12 rounded-lg flex flex-col items-center justify-center text-sm font-medium ${
+                        daysLeft <= 1 ? 'bg-destructive/10 text-destructive' :
+                        daysLeft <= 3 ? 'bg-warning/10 text-warning' : 'bg-muted text-muted-foreground'
+                      }`}>
+                        <span className="text-lg font-bold">{daysLeft}</span>
+                        <span className="text-xs">days</span>
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-medium text-foreground truncate">{rental.client.fullName}</p>
+                        <p className="text-sm text-muted-foreground truncate">{rental.vehicle.name}</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-sm text-muted-foreground">{formatDate(rental.returnDate)}</p>
+                        <p className="text-sm text-muted-foreground">{rental.returnTime}</p>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>
